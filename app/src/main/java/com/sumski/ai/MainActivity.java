@@ -38,7 +38,7 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(Color.rgb(8, 18, 23));
+        root.setBackgroundColor(Color.rgb(0, 0, 25));
 
         webView = new WebView(this);
         root.addView(webView, new FrameLayout.LayoutParams(
@@ -62,10 +62,15 @@ public class MainActivity extends Activity {
 
     private View createSplash() {
         FrameLayout container = new FrameLayout(this);
-        container.setBackgroundColor(Color.rgb(8, 18, 23));
+        container.setBackgroundColor(Color.rgb(0, 0, 25));
 
         TextView title = new TextView(this);
-        title.setText("Sumski AI");
+        title.setText("sumski AI");
+        android.graphics.drawable.Drawable badge = getApplicationInfo().loadIcon(getPackageManager());
+        int side = Math.round(88 * getResources().getDisplayMetrics().density);
+        badge.setBounds(0,0,side,side);
+        title.setCompoundDrawables(null,badge,null,null);
+        title.setCompoundDrawablePadding(side/8);
         title.setTextColor(Color.WHITE);
         title.setTextSize(28f);
         title.setGravity(Gravity.CENTER);
@@ -78,10 +83,10 @@ public class MainActivity extends Activity {
         container.addView(title, titleParams);
 
         ProgressBar progress = new ProgressBar(this);
-        progress.getIndeterminateDrawable().setTint(Color.rgb(66, 227, 255));
+        progress.getIndeterminateDrawable().setTint(Color.rgb(54, 236, 250));
         FrameLayout.LayoutParams progressParams = new FrameLayout.LayoutParams(72, 72);
         progressParams.gravity = Gravity.CENTER;
-        progressParams.topMargin = 70;
+        progressParams.topMargin = side + 100;
         container.addView(progress, progressParams);
         return container;
     }
@@ -95,7 +100,7 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setAllowFileAccess(true);
         s.setAllowContentAccess(true);
-        webView.setBackgroundColor(Color.rgb(8, 18, 23));
+        webView.setBackgroundColor(Color.rgb(0, 0, 25));
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
